@@ -1,13 +1,17 @@
-#include <deal.II/base/logstream.h>
+#include <mfem.hpp>
 
 #include <iostream>
 
-using namespace dealii;
+using namespace mfem;
 
-int main()
+int main(int argc, char *argv[])
 {
-  deallog.depth_console(1);
-  std::cout << "deal.II " << DEAL_II_PACKAGE_VERSION
-            << " is available.\n";
+  Mpi::Init(argc, argv);
+
+  if (Mpi::Root())
+  {
+    std::cout << "MFEM " << MFEM_VERSION_STRING << " is available.\n";
+  }
+
   return 0;
 }
